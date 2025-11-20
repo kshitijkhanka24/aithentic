@@ -481,6 +481,12 @@ Stores individual assignment analysis records.
 
 ### Project Scripts
 
+**Run Full Server:**
+```bash
+chmod +x start.sh
+./start.sh        # Run with auto-reload
+```
+
 **Backend Development:**
 ```bash
 cd backend
