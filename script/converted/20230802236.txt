@@ -1,0 +1,995 @@
+04/11/2025, 22:41
+
+Assignment 1a.ipynb - Colab
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+# 2. Load the Iris dataset
+iris = load_iris()
+# X is our data (features like sepal length, petal width)
+X = iris.data
+# y is the target (what we are trying to predict: the flower species 0, 1, or 2)
+y = iris.target
+# 3. Split the data into Training and Testing sets
+# We use 70% for training the model and 30% for testing how well it learned.
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.3,
+random_state=42 # This makes sure the split is the same every time we run the code
+)
+# 4. Create and train the Decision Tree model
+# Create the model
+tree_model = DecisionTreeClassifier(random_state=42)
+# Train the model using the training data
+print("Training the Decision Tree...")
+tree_model.fit(X_train, y_train)
+Training the Decision Tree...
+▾
+
+DecisionTreeClassifier
+
+i
+
+?
+
+DecisionTreeClassifier(random_state=42)
+
+# 5. Predict and check the accuracy
+# Use the trained model to predict the species for the test data
+y_predicted = tree_model.predict(X_test)
+# Compare the predictions (y_predicted) to the true answers (y_test)
+accuracy = accuracy_score(y_test, y_predicted)
+print(f"Model Accuracy on Test Data: {accuracy:.4f}")
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=qOXwR51rznMc&printMode=true
+
+1/3
+
+04/11/2025, 22:41
+
+Assignment 1a.ipynb - Colab
+
+Model Accuracy on Test Data: 1.0000
+# 6. Check accuracy with different depths (required for theory question)
+print("\nChecking how tree depth affects accuracy...")
+max_depths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10,11,12,13]
+accuracies_by_depth = {}
+for depth in max_depths:
+# Create a new tree model with a specific maximum depth
+dt = DecisionTreeClassifier(max_depth=depth, random_state=42)
+dt.fit(X_train, y_train)
+# Get the accuracy
+acc = accuracy_score(y_test, dt.predict(X_test))
+accuracies_by_depth[depth] = acc
+print(f"Depth={depth}: Accuracy={acc:.4f}")
+
+Checking how tree depth affects accuracy...
+Depth=1: Accuracy=0.7111
+Depth=2: Accuracy=0.9778
+Depth=3: Accuracy=1.0000
+Depth=4: Accuracy=1.0000
+Depth=5: Accuracy=1.0000
+Depth=6: Accuracy=1.0000
+Depth=7: Accuracy=1.0000
+Depth=8: Accuracy=1.0000
+Depth=9: Accuracy=1.0000
+Depth=10: Accuracy=1.0000
+Depth=11: Accuracy=1.0000
+Depth=12: Accuracy=1.0000
+Depth=13: Accuracy=1.0000
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=qOXwR51rznMc&printMode=true
+
+2/3
+
+04/11/2025, 23:06
+
+Assignment 1a.ipynb - Colab
+
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+# 2. Load the Breast Cancer dataset
+cancer = load_breast_cancer()
+X = cancer.data
+y = cancer.target
+# 3. Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.3,
+random_state=42
+)
+# 4. Train the model with different K values
+k_values_to_test = [3, 5, 7] # As requested in the assignment
+all_k_accuracies = {}
+print("Testing KNN with different K values:")
+for k in k_values_to_test:
+# Create the KNN model, specifying how many neighbors (k) to look at
+knn_model = KNeighborsClassifier(n_neighbors=k)
+# Train the model
+knn_model.fit(X_train, y_train)
+# Predict and calculate accuracy
+y_predicted = knn_model.predict(X_test)
+accuracy = accuracy_score(y_test, y_predicted)
+all_k_accuracies[k] = accuracy
+print(f"K = {k}: Accuracy = {accuracy:.4f}")
+# Find the best K value
+best_k = max(all_k_accuracies, key=all_k_accuracies.get)
+best_acc = all_k_accuracies[best_k]
+print(f"\nThe best K found is {best_k} with accuracy {best_acc:.4f}.")
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=wai1G8zV2yQf&printMode=true
+
+1/3
+
+04/11/2025, 23:06
+
+Assignment 1a.ipynb - Colab
+
+Testing KNN with different K values:
+K = 3: Accuracy = 0.9415
+K = 5: Accuracy = 0.9591
+K = 7: Accuracy = 0.9649
+The best K found is 7 with accuracy 0.9649.
+# 5. Plot Accuracy vs. K
+# This helps us see the result visually!
+plt.figure(figsize=(8, 5))
+plt.plot(
+list(all_k_accuracies.keys()), # The K values (x-axis)
+list(all_k_accuracies.values()), # The accuracy scores (y-axis)
+marker='o',
+linestyle='-',
+color='blue'
+)
+plt.title('Accuracy vs. Number of Neighbors (K)')
+plt.xlabel('Number of Neighbors (K)')
+plt.ylabel('Test Accuracy')
+plt.xticks(k_values_to_test) # Show only the k values we tested
+plt.grid(True)
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=wai1G8zV2yQf&printMode=true
+
+2/3
+
+04/11/2025, 23:06
+
+Assignment 1a.ipynb - Colab
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=wai1G8zV2yQf&printMode=true
+
+3/3
+
+04/11/2025, 23:07
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_classification # Tool to make fake data
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+# 2. Generate a simple synthetic dataset (fake data)
+# We ask for 500 samples (points) and 2 features (X and Y coordinates)
+X_data, y_target = make_classification(
+n_samples=500,
+n_features=2,
+n_redundant=0,
+n_informative=2,
+n_classes=2,
+random_state=42
+)
+# 3. Split the data (we mainly need the data, but splitting is good practice)
+X_train, X_test, y_train, y_test = train_test_split(
+X_data, y_target,
+test_size=0.3,
+random_state=42
+)
+# 4. Create and train the Logistic Regression model
+log_reg_model = LogisticRegression(random_state=42)
+log_reg_model.fit(X_train, y_train)
+# Calculate accuracy
+accuracy = accuracy_score(y_test, log_reg_model.predict(X_test))
+print(f"Logistic Regression Model Accuracy: {accuracy:.4f}")
+# 5. Plot the decision boundary
+print("\nGenerating Decision Boundary Plot...")
+# We need a grid of points to check what the model predicts everywhere on the map.
+# Get the minimum and maximum values for our X and Y features
+x_min, x_max = X_data[:, 0].min() - 1, X_data[:, 0].max() + 1
+y_min, y_max = X_data[:, 1].min() - 1, X_data[:, 1].max() + 1
+# Create the grid (like drawing a checkerboard over the map)
+xx, yy = np.meshgrid(
+np.arange(x_min, x_max, 0.02), # 0.02 is the step size (detail level)
+np.arange(y_min, y_max, 0.02)
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=3AogFQIU8isa&printMode=true
+
+1/3
+
+04/11/2025, 23:07
+
+g
+
+Assignment 1a.ipynb - Colab
+
+)
+# Predict the class for every single point in the grid (this creates the background colors)
+Z = log_reg_model.predict(np.c_[xx.ravel(), yy.ravel()])
+Z = Z.reshape(xx.shape)
+# Draw the plot!
+plt.figure(figsize=(8, 6))
+# Plot the colored background (the decision boundary)
+plt.contourf(xx, yy, Z, alpha=0.3, cmap=plt.cm.RdBu)
+# Plot the actual data points on top
+plt.scatter(
+X_data[:, 0], X_data[:, 1],
+c=y_target, # Color the points based on their true class
+edgecolors='k',
+cmap=plt.cm.RdBu,
+marker='o',
+s=50
+)
+plt.title('Logistic Regression Decision Boundary (Separating Line)')
+plt.xlabel('Feature 1 (X-axis)')
+plt.ylabel('Feature 2 (Y-axis)')
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=3AogFQIU8isa&printMode=true
+
+2/3
+
+04/11/2025, 23:07
+
+Assignment 1a.ipynb - Colab
+
+Logistic Regression Model Accuracy: 0.8733
+Generating Decision Boundary Plot...
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=3AogFQIU8isa&printMode=true
+
+3/3
+
+04/11/2025, 23:10
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import matplotlib.pyplot as plt
+# from sklearn.datasets import load_boston # For Regression
+from sklearn.datasets import fetch_california_housing # For Regression
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.metrics import mean_squared_error, r2_score # For checking regression performance
+# Suppress warnings for using the older Boston dataset (just ignore this line)
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
+
+# 2. Load the California Housing dataset
+# We are predicting house prices (a number, not a class, so it's a REGRESSION task)
+# data = load_boston()
+data = fetch_california_housing()
+X = data.data
+y = data.target
+# 3. Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.3,
+random_state=42
+)
+# 4. Train the Linear Regression Model
+lr_model = LinearRegression()
+lr_model.fit(X_train, y_train)
+y_pred_lr = lr_model.predict(X_test)
+# Calculate performance metrics for Linear Regression
+mse_lr = mean_squared_error(y_test, y_pred_lr)
+r2_lr = r2_score(y_test, y_pred_lr)
+print(f"Linear Regression Results:")
+print(f" Mean Squared Error (MSE): {mse_lr:.2f} (Lower is better)")
+print(f" R-squared (R²): {r2_lr:.2f} (Closer to 1.0 is better)")
+print("-" * 30)
+# 5. Train the Decision Tree Regressor Model
+# We limit the depth to 5 so it doesn't overfit right away
+dtr_model = DecisionTreeRegressor(max_depth=5, random_state=42)
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/4
+
+04/11/2025, 23:10
+
+g
+dtr_model.fit(X_train, y_train)
+y_pred_dtr = dtr_model.predict(X_test)
+
+Assignment 1a.ipynb - Colab
+
+# Calculate performance metrics for Decision Tree Regressor
+mse_dtr = mean_squared_error(y_test, y_pred_dtr)
+r2_dtr = r2_score(y_test, y_pred_dtr)
+print(f"Decision Tree Regressor Results:")
+print(f" Mean Squared Error (MSE): {mse_dtr:.2f} (Lower is better)")
+print(f" R-squared (R²): {r2_dtr:.2f} (Closer to 1.0 is better)")
+print("-" * 30)
+
+# 6. Plot Predicted vs. Actual Values
+# A perfect model would have all points exactly on the red diagonal line.
+plt.figure(figsize=(14, 6))
+# Plot 1: Linear Regression
+plt.subplot(1, 2, 1)
+plt.scatter(y_test, y_pred_lr, alpha=0.7, color='navy')
+# Draw the perfect prediction line (y=x)
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.title('Linear Regression: Predicted vs. Actual')
+plt.xlabel('Actual Values (True Price)')
+plt.ylabel('Predicted Values (Model Price)')
+# Plot 2: Decision Tree Regressor
+plt.subplot(1, 2, 2)
+plt.scatter(y_test, y_pred_dtr, alpha=0.7, color='darkorange')
+# Draw the perfect prediction line (y=x)
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.title('Decision Tree Regressor: Predicted vs. Actual')
+plt.xlabel('Actual Values (True Price)')
+plt.ylabel('Predicted Values (Model Price)')
+plt.tight_layout()
+plt.show()
+# 7. Show 3 examples where the Linear Regression model predicted poorly
+# Calculate the size of the error for each prediction
+lr_errors = np.abs(y_test - y_pred_lr)
+# Get the indices of the 3 biggest errors
+poor_lr_indices = np.argsort(lr_errors)[-3:]
+print("\n--- 3 Examples of Poor Linear Regression Predictions ---")
+for i in poor_lr_indices:
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/4
+
+04/11/2025, 23:10
+
+Assignment 1a.ipynb - Colab
+
+actual = y_test[i]
+predicted = y_pred_lr[i]
+error = lr_errors[i]
+print(f"Sample Index {i}: Actual Price={actual:.2f}, Predicted Price={predicted:.2f}, Error Size={error:.2f}")
+Linear Regression Results:
+Mean Squared Error (MSE): 0.53 (Lower is better)
+R-squared (R²): 0.60 (Closer to 1.0 is better)
+-----------------------------Decision Tree Regressor Results:
+Mean Squared Error (MSE): 0.52 (Lower is better)
+R-squared (R²): 0.60 (Closer to 1.0 is better)
+------------------------------
+
+--- 3 Examples of Poor Linear Regression Predictions --Sample Index 1140: Actual Price=5.00, Predicted Price=1.12, Error Size=3.88
+Sample Index 1649: Actual Price=5.00, Predicted Price=0.86, Error Size=4.14
+Sample Index 3722: Actual Price=1.62, Predicted Price=11.51, Error Size=9.88
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+3/4
+
+04/11/2025, 23:10
+
+Assignment 1a.ipynb - Colab
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+4/4
+
+04/11/2025, 23:11
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+# 2. Load the Wine dataset
+wine = load_wine()
+X = wine.data
+y = wine.target
+feature_names = wine.feature_names # Keep the names so we know what they mean
+# 3. Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.3,
+random_state=42
+)
+# 4. Create and train the Random Forest Classifier
+# Random Forest is like training many Decision Trees and letting them vote
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(X_train, y_train)
+# 5. Predict and check the accuracy
+y_predicted = rf_model.predict(X_test)
+accuracy = accuracy_score(y_test, y_predicted)
+print(f"Random Forest Accuracy on Test Set: {accuracy:.4f}")
+# 6. Display and plot feature importances
+# The Random Forest tells us which features were most helpful for classification.
+importances = rf_model.feature_importances_
+# Sort the features by importance so the plot looks nice (descending order)
+sorted_indices = np.argsort(importances)[::-1]
+sorted_importances = importances[sorted_indices]
+sorted_names = np.array(feature_names)[sorted_indices]
+print("\n--- Feature Importance Rankings ---")
+for i, name in enumerate(sorted_names):
+print(f"{i+1}. {name}: {sorted_importances[i]:.4f}")
+# Plot the feature importances
+plt.figure(figsize=(10, 6))
+plt.title("Feature Importances (Random Forest)")
+plt.bar(range(X.shape[1]), sorted_importances, align='center', color='darkgreen')
+plt.xticks(range(X.shape[1]), sorted_names, rotation=45, ha='right')
+plt.ylabel('Relative Importance Score')
+plt.tight_layout()
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/3
+
+04/11/2025, 23:11
+
+Assignment 1a.ipynb - Colab
+
+Random Forest Accuracy on Test Set: 1.0000
+--- Feature Importance Rankings --1. color_intensity: 0.1802
+2. flavanoids: 0.1659
+3. alcohol: 0.1420
+4. proline: 0.1261
+5. od280/od315_of_diluted_wines: 0.0960
+6. hue: 0.0860
+7. total_phenols: 0.0598
+8. magnesium: 0.0347
+9. alcalinity_of_ash: 0.0332
+10. proanthocyanins: 0.0298
+11. malic_acid: 0.0290
+12. ash: 0.0119
+13. nonflavanoid_phenols: 0.0055
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/3
+
+04/11/2025, 23:11
+
+Assignment 1a.ipynb - Colab
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+3/3
+
+04/11/2025, 23:12
+
+Assignment 1a.ipynb - Colab
+
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+# 2. Load the Iris dataset
+iris = load_iris()
+X, y = iris.data, iris.target
+# 3. Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+X, y,
+test_size=0.3,
+random_state=42
+)
+# 4. Test K values from 1 up to 19 (only odd numbers)
+k_values = range(1, 21, 2)
+k_accuracies = []
+print("Testing KNN Accuracy for K=1, 3, 5, ...")
+for k in k_values:
+# Train KNN model for the current k
+knn = KNeighborsClassifier(n_neighbors=k)
+knn.fit(X_train, y_train)
+# Check accuracy
+accuracy = accuracy_score(y_test, knn.predict(X_test))
+k_accuracies.append(accuracy)
+print(f"K={k}: Accuracy={accuracy:.4f}")
+# 5. Plot the result
+plt.figure(figsize=(8, 5))
+plt.plot(
+k_values,
+k_accuracies,
+marker='o',
+linestyle='-',
+color='indigo'
+)
+plt.title('KNN Accuracy vs. k (Iris Dataset)')
+plt.xlabel('Number of Neighbors (k)')
+plt.ylabel('Accuracy')
+plt.xticks(k_values)
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/2
+
+04/11/2025, 23:12
+
+Assignment 1a.ipynb - Colab
+
+Testing KNN Accuracy for K=1, 3, 5, ...
+K=1: Accuracy=1.0000
+K=3: Accuracy=1.0000
+K=5: Accuracy=1.0000
+K=7: Accuracy=1.0000
+K=9: Accuracy=1.0000
+K=11: Accuracy=1.0000
+K=13: Accuracy=1.0000
+K=15: Accuracy=1.0000
+K=17: Accuracy=1.0000
+K=19: Accuracy=1.0000
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/2
+
+04/11/2025, 23:13
+
+Assignment 1a.ipynb - Colab
+
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_wine
+# linkage and dendrogram are used for plotting the clustering structure
+from scipy.cluster.hierarchy import dendrogram, linkage
+# 2. Load the Wine dataset
+wine = load_wine()
+X = wine.data
+# We don't use 'y' (the target) because clustering is UNSUPERVISED (it finds patterns itself)
+# 3. Define the different methods (how to calculate the distance between clusters)
+linkage_methods = ['ward', 'complete', 'average']
+# 4. Create a plot for all three methods
+plt.figure(figsize=(18, 6))
+for i, method in enumerate(linkage_methods):
+print(f"Calculating clustering structure for method: {method.capitalize()}...")
+# Calculate the clustering structure (the 'Z' matrix)
+# This process tells us the sequence in which data points were merged into clusters.
+Z = linkage(X, method=method)
+# Plot the dendrogram (the tree structure)
+plt.subplot(1, 3, i + 1)
+dendrogram(
+Z,
+# Truncate mode means we only show the last 12 merges for a cleaner picture
+truncate_mode='lastp',
+p=12,
+leaf_rotation=45.,
+leaf_font_size=8.,
+show_contracted=True,
+labels=None
+)
+plt.title(f'Dendrogram ({method.capitalize()} Linkage)')
+plt.xlabel(f'Data Points (or Merged Clusters)')
+plt.ylabel('Distance Between Clusters')
+plt.tight_layout() # Adjusts the plots so they don't overlap
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/2
+
+04/11/2025, 23:13
+
+Assignment 1a.ipynb - Colab
+
+Calculating clustering structure for method: Ward...
+Calculating clustering structure for method: Complete...
+Calculating clustering structure for method: Average...
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/2
+
+04/11/2025, 23:16
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.decomposition import PCA # The tool for Principal Component Analysis
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+# 2. Load the Digits dataset (images of handwritten numbers 0-9)
+digits = load_digits()
+X_orig = digits.data # Original data with 64 features
+y = digits.target
+# Create a PCA model that keeps only 2 components
+pca_2 = PCA(n_components=2)
+# Apply PCA to the data
+X_reduced_2 = pca_2.fit_transform(X_orig)
+# Report variance explained
+variance_explained = pca_2.explained_variance_ratio_.sum()
+print(f"Variance explained by 2 components: {variance_explained * 100:.2f}%")
+# Plot the 2D visualization
+plt.figure(figsize=(10, 8))
+# Scatter plot the new 2D data, colored by the digit class
+scatter = plt.scatter(
+X_reduced_2[:, 0], X_reduced_2[:, 1],
+c=y,
+cmap=plt.cm.get_cmap('Spectral', 10),
+s=50,
+alpha=0.8
+)
+plt.colorbar(scatter, ticks=range(10), label='Digit Class')
+plt.title('Digits Data Reduced to 2 Dimensions by PCA')
+plt.xlabel('Principal Component 1')
+plt.ylabel('Principal Component 2')
+plt.grid(True)
+plt.show()
+# Create a PCA model that automatically finds the number of components
+# needed to keep 95% of the original data's variation
+pca_95 = PCA(n_components=0.95)
+X_reduced_95 = pca_95.fit_transform(X_orig)
+n_components_95 = pca_95.n_components_ # How many features were kept
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/4
+
+04/11/2025, 23:16
+
+Assignment 1a.ipynb - Colab
+
+print(f"Original features: {X_orig.shape[1]}")
+print(f"Features kept (95% variance): {n_components_95}")
+# Split the data two ways: original and reduced
+X_train_orig, X_test_orig, y_train, y_test = train_test_split(
+X_orig, y, test_size=0.3, random_state=42
+)
+X_train_red, X_test_red, _, _ = train_test_split(
+X_reduced_95, y, test_size=0.3, random_state=42
+)
+
+# Test 1: KNN on Original Data
+knn_orig = KNeighborsClassifier(n_neighbors=5)
+knn_orig.fit(X_train_orig, y_train)
+acc_orig = accuracy_score(y_test, knn_orig.predict(X_test_orig))
+print(f"\nAccuracy without PCA (64 features): {acc_orig:.4f}")
+# Test 2: KNN on PCA-Reduced Data
+knn_red = KNeighborsClassifier(n_neighbors=5)
+knn_red.fit(X_train_red, y_train)
+acc_red = accuracy_score(y_test, knn_red.predict(X_test_red))
+print(f"Accuracy with PCA ({n_components_95} features): {acc_red:.4f}")
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/4
+
+04/11/2025, 23:16
+
+Assignment 1a.ipynb - Colab
+
+Variance explained by 2 components: 28.51%
+/tmp/ipython-input-1318558481.py:29: MatplotlibDeprecationWarning: The get_cmap function was deprecated in Matplotlib 3.7 and will be remove
+cmap=plt.cm.get_cmap('Spectral', 10),
+
+Original features: 64
+Features kept (95% variance): 29
+Accuracy without PCA (64 features): 0.9926
+Accuracy with PCA (29 features): 0.9889
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+3/4
+
+04/11/2025, 23:16
+
+Assignment 1a.ipynb - Colab
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+4/4
+
+04/11/2025, 23:18
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import random
+import pandas as pd
+# --- 2. Setup the Gridworld Environment (Map) --GRID_SIZE = 5
+START_STATE = (0, 0) # Top-left corner
+GOAL_STATE = (GRID_SIZE - 1, GRID_SIZE - 1) # Bottom-right corner
+OBSTACLES = [(1, 2), (3, 1)] # Blocked squares
+# Rewards for the agent
+REWARD_GOAL = 10.0
+REWARD_OBSTACLE = -10.0
+REWARD_DEFAULT = -0.1 # Small penalty for every step taken (encourages fast movement)
+# --- 3. Setup Q-Learning Parameters --ALPHA = 0.1 # Learning rate (how quickly the agent accepts new information)
+GAMMA = 0.9 # Discount factor (how much the agent cares about future rewards)
+EPSILON = 0.1 # Exploration rate (10% of the time, choose a random action)
+EPISODES = 1000 # Number of training runs
+# Initialize the Q-table (The agent's memory/lookup table for rewards)
+# The table is 5 rows x 5 columns x 4 actions (Up, Down, Left, Right)
+Q_table = np.zeros((GRID_SIZE, GRID_SIZE, 4)) # [row, col, action]
+
+# --- 4. Helper Functions (The Rules of the Game) --def get_next_state(state, action):
+"""Calculates where the agent moves next based on the action."""
+row, col = state
+# 0:Up, 1:Down, 2:Left, 3:Right
+# Check bounds (don't let the agent fall off the map!)
+if action == 0: row = max(0, row - 1)
+elif action == 1: row = min(GRID_SIZE - 1, row + 1)
+elif action == 2: col = max(0, col - 1)
+elif action == 3: col = min(GRID_SIZE - 1, col + 1)
+return (row, col)
+def get_reward(state):
+"""Returns the reward given by the environment for the current state."""
+if state == GOAL_STATE:
+return REWARD_GOAL
+elif state in OBSTACLES:
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/4
+
+04/11/2025, 23:18
+
+Assignment 1a.ipynb - Colab
+
+return REWARD_OBSTACLE
+else:
+return REWARD_DEFAULT
+def choose_action(state):
+"""Epsilon-Greedy: Choose random action (explore) or best action (exploit)."""
+if random.uniform(0, 1) < EPSILON:
+return random.randint(0, 3) # Explore: Choose a random action (0 to 3)
+else:
+# Exploit: Choose the action that has the biggest reward value in the Q-table
+return np.argmax(Q_table[state])
+
+# --- 5. Q-Learning Training Loop --print(f"Starting Q-Learning training for {EPISODES} episodes...")
+for episode in range(EPISODES):
+current_state = START_STATE
+# Run the episode until the agent reaches the Goal or an Obstacle
+while current_state != GOAL_STATE and current_state not in OBSTACLES:
+# 1. Choose an action (using epsilon-greedy)
+action = choose_action(current_state)
+# 2. Find the next state and get the reward
+next_state = get_next_state(current_state, action)
+reward = get_reward(next_state)
+# 3. Update the Q-table (the core learning step)
+# Current Q-value (what we thought before)
+old_q_value = Q_table[current_state][action]
+# Max future Q-value (the best reward we can get from the NEXT state)
+next_max_q = np.max(Q_table[next_state])
+# New estimated value = reward + discounted max future reward
+# This is the "target" for our learning update
+temporal_difference_target = reward + GAMMA * next_max_q
+# The new Q-value is a blend of the old value and the new target
+new_q_value = (1 - ALPHA) * old_q_value + ALPHA * temporal_difference_target
+# Save the new learned value
+Q_table[current_state][action] = new_q_value
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/4
+
+04/11/2025, 23:18
+
+Assignment 1a.ipynb - Colab
+
+# Move to the next state
+current_state = next_state
+
+# --- 6. Print Final Q-Table (Optimal Policy) --print("\n--- Final Q-Table and Optimal Policy ---")
+# 0:Up (↑), 1:Down (↓), 2:Left (←), 3:Right (→)
+action_map = {0: '↑', 1: '↓', 2: '←', 3: '→'}
+policy_display = []
+for r in range(GRID_SIZE):
+row_policy = []
+for c in range(GRID_SIZE):
+state = (r, c)
+if state == GOAL_STATE:
+row_policy.append("GOAL")
+elif state in OBSTACLES:
+row_policy.append("OBSTACLE")
+else:
+# Find the best action (the one with the largest Q-value)
+best_action = np.argmax(Q_table[state])
+row_policy.append(action_map[best_action])
+policy_display.append(row_policy)
+# Print the policy table nicely
+print("\nOptimal Path (Best Action from Each Square):")
+df_policy = pd.DataFrame(policy_display)
+print(df_policy.to_string(index=False, header=False))
+# --- 7. Show the Optimal Path Taken by the Agent --def get_optimal_path():
+path = [START_STATE]
+current = START_STATE
+for _ in range(GRID_SIZE * GRID_SIZE * 2): # Safety limit
+if current == GOAL_STATE:
+break
+if current in OBSTACLES:
+break
+# The best action is the one with the highest Q-value
+action = np.argmax(Q_table[current])
+current = get_next_state(current, action)
+path.append(current)
+return path
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+3/4
+
+04/11/2025, 23:18
+
+Assignment 1a.ipynb - Colab
+
+optimal_path = get_optimal_path()
+print("\nActual Optimal Path from Start (0, 0):")
+print(" -> ".join([str(s) for s in optimal_path]))
+Starting Q-Learning training for 1000 episodes...
+--- Final Q-Table and Optimal Policy --Optimal Path (Best Action from Each Square):
+↓
+↓
+→ ↓
+↓
+→
+↓ OBSTACLE ↓
+↓
+→
+→
+↓ ↓
+↓
+↑ OBSTACLE
+→ →
+↓
+→
+↓
+↑ ↑ GOAL
+Actual Optimal Path from Start (0, 0):
+(0, 0) -> (1, 0) -> (1, 1) -> (2, 1) -> (2, 2) -> (3, 2) -> (3, 3) -> (3, 4) -> (4, 4)
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+4/4
+
+04/11/2025, 23:24
+
+Assignment 1a.ipynb - Colab
+
+import numpy as np
+import matplotlib.pyplot as plt
+import random
+# --- 2. Define the Slot Machine (Bandit) --class SlotMachine:
+"""Represents one of the 5 slot machines."""
+def __init__(self, probability):
+# This is the TRUE chance of getting a reward (e.g., 0.40)
+self.p = probability
+def pull(self):
+"""Simulate pulling the lever. Returns 1 for reward, 0 otherwise."""
+if np.random.rand() < self.p:
+return 1 # Reward!
+else:
+return 0 # No reward
+# --- 3. The Core Simulation Logic --def run_bandit_simulation(epsilon, machines, steps):
+"""Runs the full simulation for a given epsilon value."""
+n_machines = len(machines)
+# Trackers for the agent's knowledge
+counts = np.zeros(n_machines) # How many times each machine has been pulled
+rewards = np.zeros(n_machines) # Total reward gotten from each machine
+# Trackers for plotting
+average_reward_history = []
+best_machine_choices = []
+# Identify the TRUE best machine
+true_rewards = [m.p for m in machines]
+true_best_index = np.argmax(true_rewards)
+for step in range(1, steps + 1):
+if np.random.rand() < epsilon:
+# EXPLORATION: Choose randomly (based on epsilon)
+action = np.random.randint(n_machines)
+else:
+# EXPLOITATION: Choose the machine with the highest ESTIMATED average reward
+# Estimated reward = rewards / counts
+# np.divide handles the case where we haven't pulled a machine yet (count=0)
+estimated_rewards = np.divide(
+rewards, counts,
+out=np.zeros_like(rewards),
+where=counts!=0
+)
+action = np.argmax(estimated_rewards)
+# Pull the chosen machine and get the result (reward)
+reward = machines[action].pull()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+1/4
+
+04/11/2025, 23:24
+
+Assignment 1a.ipynb - Colab
+# Update the agent's knowledge
+counts[action] += 1
+rewards[action] += reward
+# Record data for the plots
+current_total_reward = sum(rewards)
+average_reward_history.append(current_total_reward / step)
+# Record if we chose the TRUE best machine in this step
+best_machine_choices.append(action == true_best_index)
+return average_reward_history, best_machine_choices
+
+# --- 4. Setup and Run Multiple Simulations --# Define the 5 slot machines and their hidden true probabilities
+np.random.seed(42)
+true_probabilities = [0.15, 0.25, 0.10, 0.40, 0.20] # The best one is 0.40 (machine index 3)
+slot_machines = [SlotMachine(p) for p in true_probabilities]
+STEPS = 1000 # Run for 1000 time steps
+# Test the three required epsilon values
+epsilon_values = [0.1, 0.3, 0.9]
+results = {}
+N_TRIALS = 5 # Run multiple trials to get smoother, more reliable plots
+print(f"True best reward probability is: {max(true_probabilities):.2f}")
+print("Running simulations for different epsilon values...")
+for epsilon in epsilon_values:
+# Set up arrays to hold the sum of results over all trials
+avg_reward_sum = np.zeros(STEPS)
+best_choice_sum = np.zeros(STEPS)
+for _ in range(N_TRIALS):
+avg_r, best_c = run_bandit_simulation(epsilon, slot_machines, STEPS)
+avg_reward_sum += np.array(avg_r)
+best_choice_sum += np.array(best_c)
+results[epsilon] = {
+'avg_reward': avg_reward_sum / N_TRIALS,
+'best_choice_percent': best_choice_sum / N_TRIALS # Convert count to percentage
+}
+True best reward probability is: 0.40
+Running simulations for different epsilon values...
+# --- 5. Generate Plots --# Plot 1: Average Reward Over Time
+plt.figure(figsize=(10, 6))
+for eps, res in results.items():
+plt.plot(res['avg_reward'], label=f'$\epsilon={eps}$')
+plt.axhline(y=max(true_probabilities), color='r', linestyle='--', label='True Optimal Reward')
+plt.title('Average Reward Over Time (Epsilon-Greedy)')
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+2/4
+
+04/11/2025, 23:24
+
+Assignment 1a.ipynb - Colab
+
+plt.xlabel('Steps (Time)')
+plt.ylabel('Cumulative Average Reward')
+plt.legend(title='Epsilon Value')
+plt.grid(True)
+plt.show()
+<>:6: SyntaxWarning: invalid escape sequence '\e'
+<>:6: SyntaxWarning: invalid escape sequence '\e'
+/tmp/ipython-input-3405032110.py:6: SyntaxWarning: invalid escape sequence '\e'
+plt.plot(res['avg_reward'], label=f'$\epsilon={eps}$')
+
+# Plot 2: Percentage of times the best machine is chosen
+plt.figure(figsize=(10, 6))
+for eps, res in results.items():
+plt.plot(res['best_choice_percent'], label=f'$\epsilon={eps}$')
+plt.title('Percentage of Times Optimal Machine Was Chosen')
+plt.xlabel('Steps (Time)')
+plt.ylabel('Optimal Choice Percentage')
+plt.ylim(0, 1.05)
+plt.legend(title='Epsilon Value')
+plt.grid(True)
+plt.show()
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+3/4
+
+04/11/2025, 23:24
+
+Assignment 1a.ipynb - Colab
+
+<>:4: SyntaxWarning: invalid escape sequence '\e'
+<>:4: SyntaxWarning: invalid escape sequence '\e'
+/tmp/ipython-input-3927465870.py:4: SyntaxWarning: invalid escape sequence '\e'
+plt.plot(res['best_choice_percent'], label=f'$\epsilon={eps}$')
+
+https://colab.research.google.com/drive/1EPf2Q560biiGWoN4YG6_0YAO3CQd9tBe#scrollTo=lMIUhZeM8vf4&printMode=true
+
+4/4
+
+

@@ -1,0 +1,11 @@
+./backend/node_modules
+./backend/.env
+./backend/.git
+./frontend/node_modules
+./frontend/.git
+./script/node_modules
+./script/.env
+./script/.git
+./script/assignments
+./script/converted
+./script/setup.sh
